@@ -1,0 +1,25 @@
+{
+  "n": 40,
+  "configs": {
+    "R0": {
+      "acc": 0.7,
+      "avg_tokens_per_forward": 22.408837413787843,
+      "warm_used": 0
+    },
+    "R1": {
+      "acc": 0.8,
+      "avg_tokens_per_forward": 24.051033306121827,
+      "warm_used": 40
+    },
+    "R2": {
+      "acc": 0.75,
+      "avg_tokens_per_forward": 24.627070832252503,
+      "warm_used": 40
+    },
+    "R4": {
+      "acc": 0.8,
+      "avg_tokens_per_forward": 31.768366479873656,
+      "warm_used": 40
+    }
+  }
+}

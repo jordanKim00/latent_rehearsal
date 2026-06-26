@@ -1,0 +1,6 @@
+# Core (experiments run against a frozen DiffusionGemma-26B-A4B in a moe-dlm container)
+torch>=2.4
+transformers>=5.12
+# Analysis / figures (host-side, no GPU needed)
+numpy
+matplotlib

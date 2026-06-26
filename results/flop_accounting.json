@@ -1,0 +1,12 @@
+{
+  "n": 20,
+  "R": 4,
+  "t_base_s": 2.880424916744232,
+  "t_reh_s": 4.057602453231811,
+  "speedup_x": 0.7098834718147469,
+  "t_one_forward_s": 0.3466659903526306,
+  "base_decode_forwards": 11.368552793268709,
+  "reh_decode_forwards": 8.457957835874936,
+  "reh_total_forwards_est": 12.457957835874936,
+  "base_total_forwards_est": 11.368552793268709
+}

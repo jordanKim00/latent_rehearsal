@@ -1,0 +1,12 @@
+# models / weights / data (not distributed)
+models/
+*.pt
+*.safetensors
+data/
+*.jsonl
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# os
+.DS_Store
