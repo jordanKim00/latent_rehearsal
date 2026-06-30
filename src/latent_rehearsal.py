@@ -1,6 +1,6 @@
 """Latent Rehearsal Planner (LRP) — trainable module over a FROZEN DiffusionGemma.
 
-Design doc: docs/dlm/LATENT_REHEARSAL_DESIGN.md
+Design doc: docs/LATENT_REHEARSAL_DESIGN.md
 Memory: latent-rehearsal-direction
 
 Idea: before / interleaved with the normal token-decode denoising loop, run R

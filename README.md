@@ -23,6 +23,12 @@ of Warm-Start Diffusion (WSD) and of Coconut-style latent "thinking".
 - **Largest where the base is weakest** (low base ⇒ more headroom).
 - **Inverted-U in R**: R=4 is the accuracy sweet spot; R=8 over-rehearses and regresses
   (an over-confidence / latent over-collapse, linked to our hyp-B probe, AUC 0.75).
+- **Global-consistency signal:** IFEval R=4 is positive at prompt level (+1.5pp)
+  and improves more on long outputs, though raw constraint-count monotonicity is not
+  established.
+- **Mechanism evidence:** early warm-start probes show that genuine fixes move the
+  initial canvas/logit field toward the eventual correct denoising trajectory; zero
+  and shuffled self-conditioning controls fail on the clean examples.
 - **Cost (honest):** R rehearsal passes are full backbone forwards, so end-to-end is
   **0.71× (≈41% slower)**; the "fewer decode steps" metric is internal convergence, not
   wall-clock speed.
@@ -63,9 +69,11 @@ adapters/lm_eval/              # Dream/lm-eval model adapters (DiffusionGemma, L
 
 - **Established:** the untrained fixed-R accuracy gains above (full held-out, net-positive),
   the inverted-U in R, and the FLOP accounting (not a speedup).
-- **Not yet established:** (1) a clean architectural/hidden-state *mechanism* for *why* it
-  helps — conclusion-region logit/confidence/L15-drift probes show no base-vs-R=4
-  difference; early-phase probes are in progress. (2) A trained planner that beats the
+- **Partially established:** the low-level evidence now supports an *opening-strategy*
+  interpretation: rehearsal does not inject the answer directly; it reduces early
+  canvas uncertainty and makes the first denoising state more globally coordinated.
+- **Not yet established:** (1) a universal hidden-state mechanism across layers/models;
+  L15 pooled drift alone was not explanatory. (2) A trained planner that beats the
   untrained fixed-R — blocked by, and now addressing, a position-wise-CE / train-infer
   mismatch (see `docs/TRAINING_DESIGN.md`); the path is teacher-distillation + a small
   WSD-`h_φ`-style planner that must be CHEAP to recover any latency win.

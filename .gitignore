@@ -4,6 +4,9 @@ models/
 *.safetensors
 data/
 *.jsonl
+outputs/
+scratchpad*.log
+*.done
 # python
 __pycache__/
 *.pyc
