@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Train the Latent Rehearsal Planner (LRP) over a FROZEN DiffusionGemma.
 
-Design: docs/dlm/LATENT_REHEARSAL_DESIGN.md. generate() is @torch.no_grad, so we
+Design: docs/LATENT_REHEARSAL_DESIGN.md. generate() is @torch.no_grad, so we
 train with a MANUAL denoising unroll calling model.forward (grad ON). Backbone is
 frozen; only src/latent_rehearsal.LatentRehearsalPlanner is optimised. We reward
 the planner for making the answer tokens recoverable in FEWER steps: we unroll a
@@ -13,7 +13,7 @@ This is a FIRST training loop intended to pass the G2 gate (does a tiny trained
 planner beat base on accuracy-vs-steps on held-out items). Kept deliberately small.
 
 Run inside moe-dlm:
-    scripts/dlm/drun_dlm.sh python scripts/dlm/train_lrp.py --steps 200 --K 4 --bs 1
+    scripts/drun_dlm.sh python scripts/train_lrp.py --steps 200 --K 4 --bs 1
 """
 from __future__ import annotations
 

@@ -15,7 +15,7 @@ Signals captured at the FINAL denoising step:
 AUC strength (max(auc,1-auc)) > ~0.65 on any signal = exploitable internal signal.
 
 Run inside moe-dlm:
-    scripts/dlm/drun_dlm.sh python scripts/dlm/signal_probe.py --n 100
+    scripts/drun_dlm.sh python scripts/signal_probe.py --n 100
 """
 from __future__ import annotations
 

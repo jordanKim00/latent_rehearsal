@@ -12,7 +12,7 @@ and whether the base's answer is non-trivial. Output JSONL to
 data/train/selfdistill_gsm8k.jsonl.
 
 Run inside moe-dlm:
-    scripts/dlm/drun_dlm.sh python scripts/dlm/make_selfdistill_targets.py --n 400
+    scripts/drun_dlm.sh python scripts/make_selfdistill_targets.py --n 400
 """
 from __future__ import annotations
 import argparse, json

@@ -27,7 +27,7 @@ If B's acc ~= A's acc, the rehearsal plumbing is sound (G0 pass). Step-count
 non-corruption + that the hidden/feedback plumbing runs end to end.
 
 Run inside moe-dlm:
-    scripts/dlm/drun_dlm.sh python scripts/dlm/g0_feasibility.py --n 30 --R 2
+    scripts/drun_dlm.sh python scripts/g0_feasibility.py --n 30 --R 2
 """
 from __future__ import annotations
 

@@ -19,7 +19,7 @@ If it does nothing for any R, the warm-start lever is inert and we must inject
 deeper (mid-loop) instead — important to learn cheaply now.
 
 Run inside moe-dlm:
-    scripts/dlm/drun_dlm.sh python scripts/dlm/g1_rehearsal.py --n 40 --Rs 0 1 2 4
+    scripts/drun_dlm.sh python scripts/g1_rehearsal.py --n 40 --Rs 0 1 2 4
 """
 from __future__ import annotations
 

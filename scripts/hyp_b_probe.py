@@ -6,7 +6,7 @@ space, cross-seed cosine similarity discriminates right from wrong.
 This is "latent self-consistency" — the internal signal behind why maj@5 works.
 
 Run inside moe-dlm:
-    scripts/dlm/drun_dlm.sh python scripts/dlm/hyp_b_probe.py --n 60 --seeds 42 123
+    scripts/drun_dlm.sh python scripts/hyp_b_probe.py --n 60 --seeds 42 123
 """
 from __future__ import annotations
 

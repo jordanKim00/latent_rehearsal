@@ -19,7 +19,7 @@ Outputs per-step trajectories so we can answer:
   (Q3) Is base's early canvas already committed to the wrong path (high early confidence)?
 
 Run inside moe-dlm:
-    scripts/dlm/drun_dlm.sh python scripts/dlm/measure_mechanism2.py
+    scripts/drun_dlm.sh python scripts/measure_mechanism2.py
 """
 from __future__ import annotations
 import json, re
@@ -76,7 +76,7 @@ def gen_traj(model, proc, tok, enc, seed, warm=None):
         hv = l15[t] if t < len(l15) else None
         drift = float((l15[t] - l15[t-1]).norm()) if 0 < t < len(l15) else 0.0
         cos_final = float(F.cosine_similarity(hv, final_h, dim=0)) if hv is not None and final_h is not None else 0.0
-        steps.append({"step": t, "n_committed": st["n_committed"],
+        steps.append({"step": t, "n_committed": len(st.get("committed", [])),
                      "cur_pred": cur_pred, "l15_drift": drift, "cos_to_final": round(cos_final, 4)})
     return final, steps
 

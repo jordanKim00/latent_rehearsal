@@ -39,6 +39,8 @@ scripts/                       # all experiments & analysis (see below)
 docs/                          # method math, algorithm, design, results
 figures/                       # 14 figures (see docs/RESULTS_SUMMARY.md for what each shows)
 results/                       # the raw result JSONs behind every number/figure
+docker/Dockerfile.dlm          # minimal DiffusionGemma runtime image
+adapters/lm_eval/              # Dream/lm-eval model adapters (DiffusionGemma, LLaDA, TESS-2)
 ```
 
 ### Key scripts
@@ -50,6 +52,9 @@ results/                       # the raw result JSONs behind every number/figure
 | `hyp_b_probe.py`, `signal_probe.py` | internal correctness-signal probes (hyp-B over-collapse, AUC 0.75) |
 | `analyze_fixes.py`, `dump_fix_logs.py` | what changes on wrong→right fixes (per-step) |
 | `measure_mechanism.py`, `measure_mechanism2.py` | architectural mechanism probes (ongoing) |
+| `probe_rehearsal_lowlevel.py`, `plot_rehearsal_lowlevel.py` | reviewer-facing canvas/logit/hidden trajectory probes |
+| `calibrated_opening.py`, `measure_warmstart.py` | selective/calibrated opening variants (alpha, temperature, gamma temporal mixing) |
+| `ifeval_breakdown.py`, `gemma_ifeval_sweep.sh`, `gemma_ifbench_sweep.sh` | global-consistency / instruction-following decomposition |
 | `rehearsal_dynamics.py` | per-step self-conditioning / confidence dynamics (figR1-4) |
 | `train_lrp.py`, `eval_lrp.py` | trainable planner (teacher-distillation, adaptive-R) — WIP |
 | `make_*.py`, `plot_*.py` | self-distill / best-R label builders and all figure generators |
@@ -70,6 +75,8 @@ results/                       # the raw result JSONs behind every number/figure
 Experiments run inside a `moe-dlm` container with the frozen DiffusionGemma weights
 (not included). Each script is standalone:
 ```
+docker build -f docker/Dockerfile.dlm -t moe-dlm:latest .
+scripts/drun_dlm.sh python scripts/g1_confirm.py --dataset math500 --n 500 --R 4
 python scripts/g1_confirm.py --dataset math500 --n 500 --R 4   # the +4.0pp result
 python scripts/flop_accounting.py --n 20 --R 4                  # the 0.71x result
 python scripts/make_plots.py                                   # regenerate figures

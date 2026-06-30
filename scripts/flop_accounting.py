@@ -16,7 +16,7 @@ is only "compute-neutral, slightly-better-accuracy". If t_reh < t_base, quantify
 real speedup.
 
 Run inside moe-dlm:
-    scripts/dlm/drun_dlm.sh python scripts/dlm/flop_accounting.py --n 20 --R 4
+    scripts/drun_dlm.sh python scripts/flop_accounting.py --n 20 --R 4
 """
 from __future__ import annotations
 
@@ -72,9 +72,17 @@ def main():
     ap.add_argument("--R", type=int, default=4)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--out", default="outputs/dlm/flop_accounting.json")
+    ap.add_argument("--dataset", default="gsm8k",
+                    help="gsm8k | ifeval (ifeval has longer prompts/outputs)")
     args = ap.parse_args()
 
-    data = [json.loads(l) for l in open("data/eval/gsm8k.jsonl")][: args.n]
+    if args.dataset == "ifeval":
+        # IFEval prompts are the instruction text itself (field 'prompt').
+        from datasets import load_dataset
+        ds = load_dataset("google/IFEval", split="train")
+        data = [{"question": ds[i]["prompt"]} for i in range(min(args.n, len(ds)))]
+    else:
+        data = [json.loads(l) for l in open("data/eval/gsm8k.jsonl")][: args.n]
     print(f"[load] {DEFAULT_MODEL}", flush=True)
     proc = AutoProcessor.from_pretrained(DEFAULT_MODEL)
     cfg = DiffusionGemmaForBlockDiffusion.config_class.from_pretrained(DEFAULT_MODEL)

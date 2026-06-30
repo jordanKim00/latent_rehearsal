@@ -16,7 +16,7 @@ We run base (R=0) and ours (R=4) with a hook capturing, per denoising step:
 and report step-resolved curves + summary scalars.
 
 Run inside moe-dlm:
-    scripts/dlm/drun_dlm.sh python scripts/dlm/measure_mechanism.py
+    scripts/drun_dlm.sh python scripts/measure_mechanism.py
 """
 from __future__ import annotations
 import json, re

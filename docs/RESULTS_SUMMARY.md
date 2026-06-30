@@ -1,7 +1,7 @@
 # Latent Rehearsal — results summary
 
 Method math: `METHOD_MATH.md`. Training plan: `TRAINING_DESIGN.md`. Figures:
-`docs/dlm/figs/`.
+`docs/figs/`.
 
 ## Headline (untrained fixed-R rehearsal, frozen DiffusionGemma-26B-A4B)
 

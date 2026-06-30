@@ -15,7 +15,7 @@ Saves {question, best_R, per_R_correct} to data/train/bestR_gsm8k.jsonl.
 Uses gsm8k BACK slice (train/test separation from the eval front).
 
 Run inside moe-dlm:
-    scripts/dlm/drun_dlm.sh python scripts/dlm/make_bestR_labels.py --n 300
+    scripts/drun_dlm.sh python scripts/make_bestR_labels.py --n 300
 """
 from __future__ import annotations
 import argparse, json, re

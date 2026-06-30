@@ -1,11 +1,11 @@
 #!/usr/bin/env python
-"""Figures for the fix-analysis story (host matplotlib). -> docs/dlm/figs/"""
+"""Figures for the fix-analysis story (host matplotlib). -> docs/figs/"""
 import json, difflib, os
 import numpy as np
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-FIG = "docs/dlm/figs"; os.makedirs(FIG, exist_ok=True)
+FIG = "docs/figs"; os.makedirs(FIG, exist_ok=True)
 d = json.load(open("outputs/dlm/fix_analysis.json"))
 
 

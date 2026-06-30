@@ -11,7 +11,7 @@ Outputs:
   outputs/dlm/fix_compare_steps.json  (full structured per-step canvases)
 
 Run inside moe-dlm:
-    scripts/dlm/drun_dlm.sh python scripts/dlm/dump_fix_logs.py
+    scripts/drun_dlm.sh python scripts/dump_fix_logs.py
 """
 from __future__ import annotations
 import json, re

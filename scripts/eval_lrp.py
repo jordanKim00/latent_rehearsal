@@ -10,7 +10,7 @@ The whole point (G2 gate): does the trained planner beat the best FIXED R on the
 accuracy-vs-steps Pareto, especially on the harder levels a fixed R couldn't fix?
 
 Run inside moe-dlm:
-    scripts/dlm/drun_dlm.sh python scripts/dlm/eval_lrp.py \
+    scripts/drun_dlm.sh python scripts/eval_lrp.py \
         --dataset gsm8k --n 150 --R 4 --ckpt outputs/dlm/lrp_planner_K4.pt
 """
 from __future__ import annotations

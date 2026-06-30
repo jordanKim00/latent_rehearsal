@@ -2,7 +2,7 @@
 """Render the 'how rehearsal reshapes the input' figures (base vs ours), the diffusion
 analog of an image-diffusion noise→structure panel. Host-only (matplotlib).
 
-Reads outputs/dlm/rehearsal_dyn.json (from rehearsal_dynamics.py). Figures -> docs/dlm/figs/:
+Reads outputs/dlm/rehearsal_dyn.json (from rehearsal_dynamics.py). Figures -> docs/figs/:
   figR1_conf_heatmaps : 16x16 per-position confidence heatmaps across rehearsal steps
                         r=0 (base, no self-cond) → r=R. The structure that emerges.
   figR2_picard        : self-cond norm and step-to-step change ||s^r - s^{r-1}|| vs r
@@ -21,7 +21,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 OUT = "outputs/dlm"
-FIG = "docs/dlm/figs"
+FIG = "docs/figs"
 os.makedirs(FIG, exist_ok=True)
 D = json.load(open(f"{OUT}/rehearsal_dyn.json"))
 R = D["R"]

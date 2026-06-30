@@ -13,7 +13,7 @@ logits into self_conditioning each step (NO sampling/commit), and record per ste
 Base = the r=0 state (no self-conditioning) is the reference 'before' panel.
 
 Run inside moe-dlm:
-    scripts/dlm/drun_dlm.sh python scripts/dlm/rehearsal_dynamics.py --n 3 --R 6
+    scripts/drun_dlm.sh python scripts/rehearsal_dynamics.py --n 3 --R 6
 Outputs a compact JSON (scalars + small pooled vectors) to outputs/dlm/rehearsal_dyn.json
 """
 from __future__ import annotations

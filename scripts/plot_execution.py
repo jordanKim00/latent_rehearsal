@@ -18,7 +18,7 @@ matplotlib.rcParams["mathtext.default"] = "regular"
 # disable $...$ math parsing so raw LaTeX in solutions renders literally
 matplotlib.rcParams["text.parse_math"] = False
 
-FIG = "docs/dlm/figs"; os.makedirs(FIG, exist_ok=True)
+FIG = "docs/figs"; os.makedirs(FIG, exist_ok=True)
 STEPS = json.load(open("outputs/dlm/fix_compare_steps.json"))
 FIXAN = json.load(open("outputs/dlm/fix_analysis.json"))
 

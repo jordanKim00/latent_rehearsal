@@ -11,7 +11,7 @@ Writes outputs/dlm/fix_analysis.json with full texts, plus prints aggregate stat
 how step-count and tpf differ on fixes vs breaks vs unchanged.
 
 Run inside moe-dlm:
-    scripts/dlm/drun_dlm.sh python scripts/dlm/analyze_fixes.py --n 200 --R 4
+    scripts/drun_dlm.sh python scripts/analyze_fixes.py --n 200 --R 4
 """
 from __future__ import annotations
 import argparse, json, re

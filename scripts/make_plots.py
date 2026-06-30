@@ -21,7 +21,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 OUT = "outputs/dlm"
-FIG = "docs/dlm/figs"  # host-writable (outputs/dlm/figs is root-owned from docker)
+FIG = "docs/figs"  # host-writable (outputs/dlm/figs is root-owned from docker)
 os.makedirs(FIG, exist_ok=True)
 
 

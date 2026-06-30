@@ -6,9 +6,9 @@ higher tokens_per_forward (fewer decode steps). This confirms it paired (same it
 same seed) at larger n and on math500, reporting fix/break and the step-count win.
 
 Run inside moe-dlm:
-    scripts/dlm/drun_dlm.sh python scripts/dlm/g1_confirm.py \
+    scripts/drun_dlm.sh python scripts/g1_confirm.py \
         --dataset gsm8k --n 200 --R 1
-    scripts/dlm/drun_dlm.sh python scripts/dlm/g1_confirm.py \
+    scripts/drun_dlm.sh python scripts/g1_confirm.py \
         --dataset math500 --n 200 --R 1
 """
 from __future__ import annotations
@@ -85,7 +85,7 @@ def main():
     out = args.out or f"outputs/dlm/g1_confirm_{args.dataset}_R{args.R}.json"
 
     data = [json.loads(l) for l in open(f"data/eval/{args.dataset}.jsonl")][: args.n]
-    is_math = args.dataset == "math500"
+    is_math = "math500" in args.dataset
     print(f"[load] {DEFAULT_MODEL} dataset={args.dataset} n={len(data)} R={args.R}", flush=True)
     proc = AutoProcessor.from_pretrained(DEFAULT_MODEL)
     cfg = DiffusionGemmaForBlockDiffusion.config_class.from_pretrained(DEFAULT_MODEL)
