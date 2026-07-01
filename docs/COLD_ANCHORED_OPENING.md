@@ -31,6 +31,20 @@ open = c + alpha * (s_R - c)
 and usually reduces break cases. In the current DiffusionGemma runs, `alpha=0.75`
 is the main cold-anchored setting.
 
+## Recommended Preset
+
+The strongest full MATH-500 calibrated setting so far is:
+
+```text
+R=4, alpha=0.75, tau=1.0, gamma=0.0
+```
+
+It is available as a one-command script:
+
+```bash
+scripts/run_recommended_cold_anchor.sh
+```
+
 ## Temporal Residual EMA
 
 The gamma sweep tests whether multiple rehearsal states should be treated as a
@@ -67,6 +81,7 @@ add a new self-conditioning channel.
 | `scripts/calibrated_opening.py` | DiffusionGemma base/raw/cold/temporal opening eval |
 | `scripts/sco_math500_sweep.sh` | alpha/tau/base-gate sweep on MATH-style tasks |
 | `scripts/sco_gamma_sweep.sh` | temporal residual EMA gamma sweep |
+| `scripts/run_recommended_cold_anchor.sh` | one-command best current preset |
 | `scripts/tess2_paired_eval.py` | TESS-2 paired base/raw/cold eval on local JSONL tasks |
 
 Typical commands:
@@ -74,6 +89,8 @@ Typical commands:
 ```bash
 scripts/drun_dlm.sh python scripts/calibrated_opening.py \
   --dataset math500 --n 500 --R 4 --alpha 0.75 --tau 1.0
+
+scripts/run_recommended_cold_anchor.sh
 
 scripts/drun_tess2.sh python scripts/tess2_paired_eval.py \
   --dataset math500 --n 500 --R 4 --alpha 0.75 --steps 100 --gen_length 200
