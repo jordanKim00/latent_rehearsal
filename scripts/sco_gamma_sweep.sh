@@ -8,7 +8,7 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 MARK=outputs/dlm/sco; mkdir -p "$MARK"
 log(){ echo "[gamma $(date +%H:%M:%S)] $*"; }
-DS=math500_numeric; N="${N:-100000}"; R="${R:-4}"; ALPHA="${ALPHA:-0.75}"; TAU="${TAU:-1.0}"
+DS="${DS:-math500}"; N="${N:-100000}"; R="${R:-4}"; ALPHA="${ALPHA:-0.75}"; TAU="${TAU:-1.0}"
 
 wait_gpus_free(){ while true; do
   busy=$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | awk '$1>2000{c++} END{print c+0}')
@@ -17,11 +17,12 @@ wait_gpus_free(){ while true; do
 run(){  # gamma
   local g="$1"
   local name="${DS}_R${R}_a${ALPHA}_t${TAU}_g${g}"
-  [ -f "$MARK/$name.done" ] && { log "SKIP $name"; return; }
+  # skip if the RESULT json already exists (permission-safe; .done files can be root-owned)
+  [ -f "$MARK/$name.json" ] && { log "SKIP $name (json exists)"; return; }
   wait_gpus_free; log "START gamma=$g (alpha=$ALPHA tau=$TAU, full)"
   if scripts/drun_dlm.sh python scripts/calibrated_opening.py \
        --dataset "$DS" --n "$N" --R "$R" --alpha "$ALPHA" --tau "$TAU" --gamma "$g"; then
-    touch "$MARK/$name.done"; log "DONE $name"
+    log "DONE $name"   # result json is the marker (idempotent skip above)
   else log "FAIL $name"; fi
 }
 

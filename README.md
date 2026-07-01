@@ -6,6 +6,11 @@ we run `R` decode-free forward passes that iterate the model's self-conditioning
 into a warm, globally-coherent starting point — the discrete-text, training-free analog
 of Warm-Start Diffusion (WSD) and of Coconut-style latent "thinking".
 
+The repo also includes the newer **cold-anchored opening** variant: instead of replacing
+the cold first-step self-conditioning with raw `s_R`, it opens with
+`c + alpha * (s_R - c)`, where `c` is the base cold first-step belief. This keeps the
+base trajectory as an anchor while injecting only the rehearsal residual.
+
 > **Honest one-liner.** Warm-starting the self-conditioning gives a small, *net-positive,
 > full-held-out* accuracy gain that is **largest on hard math** (MATH-500 **+4.0pp**,
 > GSM8K +1.0pp), follows a clean **inverted-U in R**, and costs **slightly more compute,
@@ -59,7 +64,9 @@ adapters/lm_eval/              # Dream/lm-eval model adapters (DiffusionGemma, L
 | `analyze_fixes.py`, `dump_fix_logs.py` | what changes on wrong→right fixes (per-step) |
 | `measure_mechanism.py`, `measure_mechanism2.py` | architectural mechanism probes (ongoing) |
 | `probe_rehearsal_lowlevel.py`, `plot_rehearsal_lowlevel.py` | reviewer-facing canvas/logit/hidden trajectory probes |
-| `calibrated_opening.py`, `measure_warmstart.py` | selective/calibrated opening variants (alpha, temperature, gamma temporal mixing) |
+| `calibrated_opening.py`, `sco_math500_sweep.sh`, `sco_gamma_sweep.sh` | DiffusionGemma cold-anchored opening, alpha/tau sweeps, and temporal residual EMA |
+| `tess2_paired_eval.py`, `tess2_gen.py`, `lmeval_tess2.sh` | TESS-2 self-conditioning backbone checks and paired base/raw/cold eval |
+| `measure_warmstart.py` | additional warm-start measurement utilities |
 | `ifeval_breakdown.py`, `gemma_ifeval_sweep.sh`, `gemma_ifbench_sweep.sh` | global-consistency / instruction-following decomposition |
 | `rehearsal_dynamics.py` | per-step self-conditioning / confidence dynamics (figR1-4) |
 | `train_lrp.py`, `eval_lrp.py` | trainable planner (teacher-distillation, adaptive-R) — WIP |
@@ -77,6 +84,9 @@ adapters/lm_eval/              # Dream/lm-eval model adapters (DiffusionGemma, L
   untrained fixed-R — blocked by, and now addressing, a position-wise-CE / train-infer
   mismatch (see `docs/TRAINING_DESIGN.md`); the path is teacher-distillation + a small
   WSD-`h_φ`-style planner that must be CHEAP to recover any latency win.
+- **New calibrated opening track:** cold-anchored residual opening is included here as
+  the conservative successor to raw R=4 rehearsal. Treat those numbers as a separate
+  calibration axis unless they are explicitly reported in `results/`.
 
 ## Reproduce
 
@@ -86,6 +96,8 @@ Experiments run inside a `moe-dlm` container with the frozen DiffusionGemma weig
 docker build -f docker/Dockerfile.dlm -t moe-dlm:latest .
 scripts/drun_dlm.sh python scripts/g1_confirm.py --dataset math500 --n 500 --R 4
 python scripts/g1_confirm.py --dataset math500 --n 500 --R 4   # the +4.0pp result
+scripts/drun_dlm.sh python scripts/calibrated_opening.py --dataset math500 --n 500 --R 4 --alpha 0.75
+scripts/drun_tess2.sh python scripts/tess2_paired_eval.py --dataset math500 --n 500 --R 4 --alpha 0.75
 python scripts/flop_accounting.py --n 20 --R 4                  # the 0.71x result
 python scripts/make_plots.py                                   # regenerate figures
 ```
